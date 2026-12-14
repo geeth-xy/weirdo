@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buon Compleanno SCEMAAAA!</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffccd5, #ffe5ec);
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            color: #d81159;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+       
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 1.5rem;
+            color: rgba(255, 77, 109, 0.4);
+            animation: floatUp 6s linear infinite;
+        }
+
+        
+        .floating-heart:nth-child(1) { left: 10%; animation-duration: 5s; animation-delay: 0s; font-size: 1.2rem; }
+        .floating-heart:nth-child(2) { left: 25%; animation-duration: 7s; animation-delay: 2s; font-size: 2rem; }
+        .floating-heart:nth-child(3) { left: 40%; animation-duration: 6s; animation-delay: 1s; font-size: 1.5rem; }
+        .floating-heart:nth-child(4) { left: 55%; animation-duration: 8s; animation-delay: 3s; font-size: 1.8rem; }
+        .floating-heart:nth-child(5) { left: 70%; animation-duration: 5.5s; animation-delay: 0.5s; font-size: 1.3rem; }
+        .floating-heart:nth-child(6) { left: 85%; animation-duration: 6.5s; animation-delay: 2.5s; font-size: 2.2rem; }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+       
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+       
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            animation: fadeInDown 1.2s ease-out;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        
+        .cuore-grigio {
+            font-size: 2.5rem;
+            color: #8d99ae;
+            margin-bottom: 40px;
+            animation: pulse 2s infinite;
+        }
+
+       
+        .letter-btn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s ease;
+            animation: bounce 2s infinite;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 auto 30px auto;
+        }
+
+        .letter-btn:hover {
+            background-color: #ff1e42;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 77, 109, 0.6);
+        }
+
+        
+        .message-card {
+            background-color: #ffffff;
+            color: #ff4d6d;
+            padding: 30px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            width: 320px;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(216, 17, 89, 0.15);
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin: 0 auto;
+            position: relative;
+        }
+
+        
+        .message-card.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .message-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        
+        footer {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.85rem;
+            color: #b5838d;
+            letter-spacing: 1px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+       
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+            .message-card { width: 280px; height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    
+    <div class="hearts-container">
+        <div class="floating-heart">❤️</div>
+        <div class="floating-heart">💖</div>
+        <div class="floating-heart">💕</div>
+        <div class="floating-heart">💗</div>
+        <div class="floating-heart">💓</div>
+        <div class="floating-heart">❤️</div>
+    </div>
+
+    <div class="content-wrapper">
+        
+        <div>
+            <h1>Buon compleanno SCEMAAAA</h1>
+            <div class="cuore-grigio">🩶</div>
+        </div>
+
+        
+        <button class="letter-btn" onclick="apriMessaggio()">
+            <span>💌 Apri la lettera</span>
+        </button>
+
+        
+        <div id="messaggioCuore" class="message-card">
+            <div class="message-text">
+                Auguriiii!!! Adesso sei vecchia, i still luv u the same tho 🎉💖
+            </div>
+        </div>
+    </div>
+
+    
+    <footer>made with love</footer>
+
+    
+    <script>
+        function apriMessaggio() {
+            const card = document.getElementById('messaggioCuore');
+            card.classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>
